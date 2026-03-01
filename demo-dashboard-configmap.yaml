@@ -1,0 +1,88 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: demo-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  demo-dashboard.json: |-
+    {
+        "annotations": {"list": []},
+        "editable": true,
+        "fiscalYearStartMonth": 0,
+        "graphTooltip": 0,
+        "id": null,
+        "links": [],
+        "liveNow": false,
+        "panels": [
+            {
+                "datasource": {"type": "prometheus", "uid": "prometheus"},
+                "fieldConfig": {
+                    "defaults": {
+                        "color": {"mode": "palette-classic"},
+                        "custom": {
+                            "axisBorderShow": false,
+                            "axisCenteredZero": false,
+                            "axisColorMode": "text",
+                            "axisLabel": "",
+                            "axisPlacement": "auto",
+                            "barAlignment": 0,
+                            "drawStyle": "line",
+                            "fillOpacity": 10,
+                            "gradientMode": "none",
+                            "hideFrom": {"legend": false, "tooltip": false, "viz": false},
+                            "insertNulls": false,
+                            "lineInterpolation": "linear",
+                            "lineWidth": 1,
+                            "pointSize": 5,
+                            "scaleDistribution": {"type": "linear"},
+                            "showPoints": "auto",
+                            "spanNulls": false,
+                            "stacking": {"group": "A", "mode": "none"},
+                            "thresholdsStyle": {"mode": "off"}
+                        },
+                        "mappings": [],
+                        "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 80}]}
+                    },
+                    "overrides": []
+                },
+                "gridPos": {"h": 9,"w": 8,"x": 0,"y": 0},
+                "id": 1,
+                "options": {"legend": {"calcs": [],"displayMode": "list","placement": "bottom","showLegend": true},"tooltip": {"mode": "single","sort": "none"}},
+                "targets": [{"datasource": {"type": "prometheus","uid": "prometheus"},"editorMode": "code","expr": "rate(container_cpu_usage_seconds_total{namespace=\"demo\"}[5m])","legendFormat": "CPU Usage","range": true,"refId": "A"}],
+                "title": "CPU Usage per Pod",
+                "type": "timeseries"
+            },
+            {
+                "datasource": {"type": "prometheus", "uid": "prometheus"},
+                "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"},"custom": {"axisBorderShow": false,"axisCenteredZero": false,"axisColorMode": "text","axisLabel": "","axisPlacement": "auto","barAlignment": 0,"drawStyle": "line","fillOpacity": 10,"gradientMode": "none","hideFrom": {"legend": false,"tooltip": false,"viz": false},"insertNulls": false,"lineInterpolation": "linear","lineWidth": 1,"pointSize": 5,"scaleDistribution": {"type": "linear"},"showPoints": "auto","spanNulls": false,"stacking": {"group": "A","mode": "none"},"thresholdsStyle": {"mode": "off"}},"mappings": [],"thresholds": {"mode": "absolute","steps": [{"color": "green","value": null}]},"unit": "decbytes"},"overrides": []},
+                "gridPos": {"h": 9,"w": 8,"x": 8,"y": 0},
+                "id": 2,
+                "options": {"legend": {"calcs": [],"displayMode": "list","placement": "bottom","showLegend": true},"tooltip": {"mode": "single","sort": "none"}},
+                "targets": [{"datasource": {"type": "prometheus","uid": "prometheus"},"editorMode": "code","expr": "container_memory_working_set_bytes{namespace=\"demo\", container!=\"\"}","legendFormat": "Memory Used","range": true,"refId": "A"}],
+                "title": "Memory Usage per Pod",
+                "type": "timeseries"
+            },
+            {
+                "datasource": {"type": "prometheus","uid": "prometheus"},
+                "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"},"custom": {"axisBorderShow": false,"axisCenteredZero": false,"axisColorMode": "text","axisLabel": "","axisPlacement": "auto","barAlignment": 0,"drawStyle": "line","fillOpacity": 10,"gradientMode": "none","hideFrom": {"legend": false,"tooltip": false,"viz": false},"insertNulls": false,"lineInterpolation": "linear","lineWidth": 1,"pointSize": 5,"scaleDistribution": {"type": "linear"},"showPoints": "auto","spanNulls": false,"stacking": {"group": "A","mode": "none"},"thresholdsStyle": {"mode": "off"}},"mappings": [],"thresholds": {"mode": "absolute","steps": [{"color": "green","value": null},{"color": "red","value": 80}]}},"overrides": []},
+                "gridPos": {"h": 9,"w": 8,"x": 16,"y": 0},
+                "id": 3,
+                "options": {"legend": {"calcs": [],"displayMode": "list","placement": "bottom","showLegend": true},"tooltip": {"mode": "single","sort": "none"}},
+                "targets": [{"datasource": {"type": "prometheus","uid": "prometheus"},"editorMode": "code","expr": "sum by (pod) (kube_pod_container_status_restarts_total{namespace=\"demo\"})","legendFormat": "Restarts: {{pod}}","range": true,"refId": "A"}],
+                "title": "Total Pod Restarts",
+                "type": "timeseries"
+            }
+        ],
+        "refresh": "",
+        "schemaVersion": 39,
+        "tags": [],
+        "templating": {"list": []},
+        "time": {"from": "now-6h","to": "now"},
+        "timepicker": {},
+        "timezone": "",
+        "title": "Demo App Insights",
+        "uid": "ffc0ff36-d7ee-4580-b605-e35b0b2e316a",
+        "version": 2
+    }
